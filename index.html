@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOI Operation Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#101319;
+  color:#f4f5f7;
+}
+header{
+  padding:25px 20px 20px;
+  background:#191e27;
+  border-bottom:1px solid #303642;
+}
+.logo{font-size:12px;color:#9ba5b5;letter-spacing:2px}
+h1{font-size:25px;margin:12px 0 5px}
+.subtitle{font-size:13px;color:#9ba5b5}
+main{padding:20px}
+.section-title{
+  font-size:16px;
+  font-weight:bold;
+  margin:25px 0 14px;
+}
+.stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.stat{
+  background:#1b222d;
+  border:1px solid #303a49;
+  padding:17px;
+  border-radius:13px;
+}
+.stat strong{font-size:23px;display:block;margin-bottom:7px}
+.stat span{font-size:12px;color:#a3adbb}
+.menu{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.menu-item{
+  background:#1b222d;
+  border:1px solid #303a49;
+  border-radius:13px;
+  padding:16px 12px;
+  min-height:105px;
+}
+.menu-item .emoji{font-size:23px}
+.menu-item b{display:block;font-size:13px;margin-top:12px}
+.menu-item small{color:#9ba5b5;font-size:11px}
+.store{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px;
+  background:#1b222d;
+  border:1px solid #303a49;
+  border-radius:11px;
+  margin-bottom:9px;
+}
+.store small{color:#9ba5b5;font-size:11px}
+.status{
+  color:#aeb8c7;
+  font-size:11px;
+}
+footer{
+  text-align:center;
+  padding:30px 15px;
+  color:#8791a0;
+  font-size:11px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SALAD MOI • OPERATIONS</div>
+  <h1>Operation Dashboard</h1>
+  <div class="subtitle">Central Monitoring — 7 Stores</div>
+</header>
+
+<main>
+
+  <div class="section-title">Overview</div>
+  <div class="stats">
+    <div class="stat">
+      <strong>07</strong>
+      <span>Total Outlet</span>
+    </div>
+    <div class="stat">
+      <strong>06</strong>
+      <span>Monitoring Modules</span>
+    </div>
+    <div class="stat">
+      <strong>—</strong>
+      <span>Balancing</span>
+    </div>
+    <div class="stat">
+      <strong>—</strong>
+      <span>Stock Alert</span>
+    </div>
+  </div>
+
+  <div class="section-title">Operational Menu</div>
+  <div class="menu">
+    <div class="menu-item">
+      <div class="emoji">🏬</div>
+      <b>Store Monitoring</b>
+      <small>Monitoring outlet</small>
+    </div>
+    <div class="menu-item">
+      <div class="emoji">📦</div>
+      <b>Stock & Inventory</b>
+      <small>SO dan SSA</small>
+    </div>
+    <div class="menu-item">
+      <div class="emoji">💳</div>
+      <b>Finance Balancing</b>
+      <small>Kontrol transaksi</small>
+    </div>
+    <div class="menu-item">
+      <div class="emoji">🚚</div>
+      <b>Delivery Mapping</b>
+      <small>Mapping pengiriman</small>
+    </div>
+    <div class="menu-item">
+      <div class="emoji">📋</div>
+      <b>Audit & Rating</b>
+      <small>Kontrol kualitas</small>
+    </div>
+    <div class="menu-item">
+      <div class="emoji">👥</div>
+      <b>People Monitoring</b>
+      <small>Monitoring staff</small>
+    </div>
+  </div>
+
+  <div class="section-title">Store Directory</div>
+
+  <div class="store"><div><b>Manggarai Selatan</b><br><small>Jakarta Selatan</small></div><span class="status">Monitoring</span></div>
+  <div class="store"><div><b>Kampung Tengah</b><br><small>Jakarta Timur</small></div><span class="status">Monitoring</span></div>
+  <div class="store"><div><b>Rawamangun</b><br><small>Jakarta Timur</small></div><span class="status">Monitoring</span></div>
+  <div class="store"><div><b>Tugu Selatan</b><br><small>Jakarta Utara</small></div><span class="status">Monitoring</span></div>
+  <div class="store"><div><b>Adiarsa Timur</b><br><small>Karawang</small></div><span class="status">Monitoring</span></div>
+  <div class="store"><div><b>Cibalongsari</b><br><small>Karawang</small></div><span class="status">Monitoring</span></div>
+  <div class="store"><div><b>Cikampek Barat</b><br><small>Karawang</small></div><span class="status">Monitoring</span></div>
+
+</main>
+
+<footer>
+  MOI OPERATION DASHBOARD<br>
+  Internal Operational Monitoring
+</footer>
+
+</body>
+</html>
