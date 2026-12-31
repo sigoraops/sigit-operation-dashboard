@@ -9,321 +9,215 @@
 
 <style>
 :root {
-  --bg: #101010;
-  --surface: #191919;
-  --card: #202020;
-  --gold: #d6ad59;
-  --gold-light: #f0d18a;
-  --text: #f5f3ee;
-  --muted: #99958c;
-  --border: #35312a;
+  --bg:#101010;
+  --surface:#191919;
+  --card:#202020;
+  --gold:#d6ad59;
+  --gold-light:#f0d18a;
+  --text:#f5f3ee;
+  --muted:#99958c;
+  --border:#35312a;
+  --green:#65b982;
+  --red:#df6565;
 }
-
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Arial,sans-serif;
+  background:var(--bg);color:var(--text)
 }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
+header{
+  padding:26px 20px;
+  background:linear-gradient(135deg,#252117,#171717 75%);
+  border-bottom:1px solid var(--border)
 }
-
-header {
-  padding: 28px 22px 25px;
-  background: linear-gradient(135deg, #252117, #171717 75%);
-  border-bottom: 1px solid var(--border);
+.container,main{max-width:1050px;margin:auto}
+.logo{
+  color:var(--gold);font-size:12px;
+  font-weight:bold;letter-spacing:3px
 }
-
-.container {
-  max-width: 1050px;
-  margin: auto;
+.header-row{
+  display:flex;justify-content:space-between;
+  align-items:flex-end;gap:10px;margin-top:17px
 }
-
-.logo {
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 3px;
+h1{font-size:27px;margin:0 0 8px}
+.subtitle{color:var(--muted);font-size:13px}
+.clock{
+  color:var(--gold-light);text-align:right;
+  font-size:16px;font-weight:bold;white-space:nowrap
 }
-
-.header-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 12px;
-  margin-top: 17px;
+.clock small{
+  display:block;font-size:10px;color:var(--muted);
+  font-weight:normal;margin-top:5px
 }
-
-h1 {
-  font-size: 28px;
-  margin: 0 0 8px;
+main{padding:22px}
+.section-heading{
+  display:flex;justify-content:space-between;
+  align-items:center;margin:25px 0 14px
 }
-
-.subtitle {
-  color: var(--muted);
-  font-size: 13px;
+.section-title{font-size:17px;font-weight:bold}
+.section-note{font-size:10px;color:var(--muted)}
+.stats,.menu{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:12px
 }
-
-.clock {
-  color: var(--gold-light);
-  text-align: right;
-  font-size: 17px;
-  font-weight: bold;
-  white-space: nowrap;
+.stat{
+  background:linear-gradient(145deg,#25231e,#1b1b1b);
+  border:1px solid var(--border);border-radius:15px;
+  padding:18px;position:relative;overflow:hidden
 }
-
-.clock small {
-  display: block;
-  font-size: 10px;
-  color: var(--muted);
-  font-weight: normal;
-  margin-top: 5px;
+.stat:before{
+  content:"";position:absolute;left:0;top:0;
+  width:3px;height:100%;background:var(--gold)
 }
-
-main {
-  max-width: 1050px;
-  margin: auto;
-  padding: 22px;
+.stat strong{
+  display:block;font-size:26px;
+  color:var(--gold-light);margin-bottom:8px
 }
-
-.section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 27px 0 15px;
+.stat span{color:var(--muted);font-size:12px}
+.menu-item{
+  display:block;text-decoration:none;color:var(--text);
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:17px 14px;min-height:125px;
+  cursor:pointer
 }
-
-.section-title {
-  font-size: 17px;
-  font-weight: bold;
+.menu-item:active,.store:active{border-color:var(--gold)}
+.menu-icon{font-size:25px}
+.menu-item b{display:block;font-size:14px;margin-top:13px}
+.menu-item small{
+  display:block;color:var(--muted);
+  font-size:11px;margin-top:6px
 }
-
-.section-note {
-  font-size: 11px;
-  color: var(--muted);
+.coming{
+  color:var(--gold);font-size:9px;
+  margin-top:9px;letter-spacing:1px
 }
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+.search{
+  width:100%;padding:13px 15px;background:#1b1b1b;
+  border:1px solid var(--border);border-radius:10px;
+  color:white;font-size:13px;outline:none;margin-bottom:13px
 }
-
-.stat {
-  background: linear-gradient(145deg, #25231e, #1b1b1b);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  padding: 19px;
-  position: relative;
-  overflow: hidden;
+.search:focus{border-color:var(--gold)}
+.store-list{display:grid;grid-template-columns:1fr;gap:10px}
+.store{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:17px;background:var(--card);
+  border:1px solid var(--border);border-radius:12px;
+  cursor:pointer
 }
-
-.stat::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 3px;
-  height: 100%;
-  background: var(--gold);
+.store-info b{font-size:14px}
+.store-info small{
+  display:block;color:var(--muted);
+  margin-top:6px;font-size:11px
 }
-
-.stat strong {
-  display: block;
-  font-size: 27px;
-  color: var(--gold-light);
-  margin-bottom: 8px;
+.status{color:var(--gold-light);font-size:10px;white-space:nowrap}
+.status:before{
+  content:"";display:inline-block;width:6px;height:6px;
+  background:var(--gold);border-radius:50%;margin-right:6px
 }
-
-.stat span {
-  color: var(--muted);
-  font-size: 12px;
+.empty{
+  display:none;text-align:center;padding:25px;
+  color:var(--muted);font-size:12px
 }
-
-.menu {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+.page{display:none}
+.page.active{display:block}
+.back{
+  background:#24211b;border:1px solid var(--border);
+  color:var(--gold-light);padding:11px 15px;
+  border-radius:9px;font-size:12px;cursor:pointer;
+  margin-bottom:18px
 }
-
-.menu-item {
-  display: block;
-  text-decoration: none;
-  color: var(--text);
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 17px 14px;
-  min-height: 125px;
-  transition: .2s;
+.store-hero{
+  background:linear-gradient(145deg,#25231e,#191919);
+  border:1px solid var(--border);border-radius:15px;
+  padding:20px;margin-bottom:22px
 }
-
-.menu-item:active {
-  border-color: var(--gold);
-  transform: scale(.98);
+.store-hero h2{margin:0 0 7px;font-size:22px}
+.store-hero p{margin:0;color:var(--muted);font-size:12px}
+.progress-card{
+  background:var(--card);border:1px solid var(--border);
+  padding:16px;border-radius:12px;margin-bottom:18px
 }
-
-.menu-icon {
-  font-size: 25px;
+.progress-top{
+  display:flex;justify-content:space-between;
+  font-size:12px;margin-bottom:12px
 }
-
-.menu-item b {
-  display: block;
-  font-size: 14px;
-  margin-top: 13px;
+.progress-top strong{color:var(--gold-light)}
+.progress-track{
+  height:8px;background:#38342c;
+  border-radius:20px;overflow:hidden
 }
-
-.menu-item small {
-  display: block;
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 6px;
+.progress-fill{
+  height:100%;width:0;background:var(--green);
+  transition:.25s
 }
-
-.menu-item .coming {
-  color: var(--gold);
-  font-size: 9px;
-  margin-top: 9px;
-  letter-spacing: 1px;
+.checklist{
+  display:grid;grid-template-columns:1fr;gap:12px
 }
-
-.store-tools {
-  display: flex;
-  gap: 10px;
-  align-items: center;
+.check-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:13px;padding:16px
 }
-
-.search {
-  width: 100%;
-  padding: 13px 15px;
-  background: #1b1b1b;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  color: white;
-  font-size: 13px;
-  outline: none;
-  margin-bottom: 13px;
+.check-head{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;margin-bottom:12px
 }
-
-.search:focus {
-  border-color: var(--gold);
+.check-title{font-size:14px;font-weight:bold}
+.check-status{
+  color:var(--muted);font-size:10px;
+  border:1px solid var(--border);padding:5px 8px;
+  border-radius:20px;white-space:nowrap
 }
-
-.store-list {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
+.check-status.done{
+  color:var(--green);border-color:var(--green)
 }
-
-.store {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 16px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+.check-card textarea{
+  width:100%;min-height:65px;resize:vertical;
+  background:#151515;border:1px solid var(--border);
+  border-radius:8px;padding:11px;color:white;
+  font:12px Arial;outline:none
 }
-
-.store-info b {
-  font-size: 14px;
+.check-card textarea:focus{border-color:var(--gold)}
+.check-card input[type=file]{
+  width:100%;font-size:11px;color:var(--muted)
 }
-
-.store-info small {
-  display: block;
-  color: var(--muted);
-  margin-top: 6px;
-  font-size: 11px;
+.check-card input[type=file]::file-selector-button{
+  background:#302a1e;color:var(--gold-light);
+  border:1px solid var(--border);border-radius:7px;
+  padding:9px;margin-right:9px
 }
-
-.status {
-  color: var(--gold-light);
-  font-size: 10px;
-  white-space: nowrap;
+.done-button{
+  background:#28251e;border:1px solid var(--gold);
+  color:var(--gold-light);border-radius:8px;
+  padding:9px 12px;font-size:11px;cursor:pointer;
+  margin-top:11px
 }
-
-.status::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  background: var(--gold);
-  border-radius: 50%;
-  margin-right: 6px;
+.done-button.done{
+  background:#193323;border-color:var(--green);
+  color:#8cdaa6
 }
-
-.empty {
-  display: none;
-  text-align: center;
-  padding: 25px;
-  color: var(--muted);
-  font-size: 12px;
+.submit{
+  width:100%;padding:14px;margin-top:18px;
+  background:var(--gold);color:#17130b;
+  border:0;border-radius:10px;font-weight:bold;
+  font-size:13px;cursor:pointer
 }
-
-footer {
-  text-align: center;
-  padding: 30px 15px;
-  border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.8;
+.notice{
+  color:var(--muted);font-size:11px;
+  line-height:1.6;margin-top:12px
 }
-
-footer strong {
-  color: var(--gold);
-  letter-spacing: 2px;
+footer{
+  text-align:center;padding:30px 15px;
+  border-top:1px solid var(--border);
+  color:var(--muted);font-size:11px;line-height:1.8
 }
-
-.toast {
-  position: fixed;
-  bottom: 25px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #29251c;
-  border: 1px solid var(--gold);
-  color: var(--gold-light);
-  padding: 13px 18px;
-  border-radius: 10px;
-  font-size: 12px;
-  opacity: 0;
-  pointer-events: none;
-  transition: .25s;
-  z-index: 10;
-  width: max-content;
-  max-width: 90%;
-}
-
-.toast.show {
-  opacity: 1;
-}
-
-@media (min-width: 700px) {
-  header {
-    padding: 35px;
-  }
-
-  main {
-    padding: 30px 35px;
-  }
-
-  .stats {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  .menu {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .store-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  h1 {
-    font-size: 34px;
-  }
+footer strong{color:var(--gold);letter-spacing:2px}
+@media(min-width:700px){
+  header{padding:35px}
+  main{padding:30px 35px}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .menu{grid-template-columns:repeat(3,1fr)}
+  .store-list{grid-template-columns:repeat(2,1fr)}
+  .checklist{grid-template-columns:repeat(2,1fr)}
+  h1{font-size:34px}
 }
 </style>
 </head>
@@ -333,15 +227,11 @@ footer strong {
 <header>
   <div class="container">
     <div class="logo">SIGORA • OPERATIONS</div>
-
     <div class="header-row">
       <div>
         <h1>Operation Center</h1>
-        <div class="subtitle">
-          Personal Operational Monitoring
-        </div>
+        <div class="subtitle">Personal Operational Monitoring</div>
       </div>
-
       <div class="clock">
         <span id="clock">--:--</span>
         <small id="date">Loading date...</small>
@@ -352,38 +242,19 @@ footer strong {
 
 <main>
 
-  <!-- OVERVIEW -->
-
+<!-- OVERVIEW -->
+<section id="homePage" class="page active">
   <div class="section-heading">
     <div class="section-title">Overview</div>
     <div class="section-note">OPERATION SUMMARY</div>
   </div>
 
   <div class="stats">
-
-    <div class="stat">
-      <strong>09</strong>
-      <span>Total Outlet</span>
-    </div>
-
-    <div class="stat">
-      <strong>06</strong>
-      <span>Monitoring Modules</span>
-    </div>
-
-    <div class="stat">
-      <strong>—</strong>
-      <span>Balancing</span>
-    </div>
-
-    <div class="stat">
-      <strong>—</strong>
-      <span>Stock Alert</span>
-    </div>
-
+    <div class="stat"><strong>09</strong><span>Total Outlet</span></div>
+    <div class="stat"><strong>06</strong><span>Monitoring Modules</span></div>
+    <div class="stat"><strong>—</strong><span>Balancing</span></div>
+    <div class="stat"><strong>—</strong><span>Stock Alert</span></div>
   </div>
-
-  <!-- OPERATIONAL MENU -->
 
   <div class="section-heading">
     <div class="section-title">Operational Menu</div>
@@ -391,145 +262,96 @@ footer strong {
   </div>
 
   <div class="menu">
-
-    <a href="#store-directory" class="menu-item">
+    <a href="#store-directory" class="menu-item" onclick="showDirectory();return false">
       <div class="menu-icon">🏬</div>
       <b>Store Monitoring</b>
       <small>Monitoring seluruh outlet</small>
       <div class="coming">OPEN DIRECTORY ↗</div>
     </a>
-
-    <a href="#" class="menu-item module">
+    <div class="menu-item module">
       <div class="menu-icon">📦</div>
       <b>Stock & Inventory</b>
       <small>SO dan Smart Stock Alert</small>
       <div class="coming">MODULE PREPARATION</div>
-    </a>
-
-    <a href="#" class="menu-item module">
+    </div>
+    <div class="menu-item module">
       <div class="menu-icon">💳</div>
       <b>Finance Balancing</b>
       <small>Kontrol transaksi outlet</small>
       <div class="coming">MODULE PREPARATION</div>
-    </a>
-
-    <a href="#" class="menu-item module">
+    </div>
+    <div class="menu-item module">
       <div class="menu-icon">🚚</div>
       <b>Delivery Mapping</b>
       <small>Mapping pengiriman stok</small>
       <div class="coming">MODULE PREPARATION</div>
-    </a>
-
-    <a href="#" class="menu-item module">
+    </div>
+    <div class="menu-item module">
       <div class="menu-icon">📋</div>
       <b>Audit & Rating</b>
       <small>Kontrol kualitas operasional</small>
       <div class="coming">MODULE PREPARATION</div>
-    </a>
-
-    <a href="#" class="menu-item module">
+    </div>
+    <div class="menu-item module">
       <div class="menu-icon">👥</div>
       <b>People Monitoring</b>
       <small>Monitoring manpower outlet</small>
       <div class="coming">MODULE PREPARATION</div>
-    </a>
-
+    </div>
   </div>
+</section>
 
-  <!-- STORE DIRECTORY -->
-
-  <div class="section-heading" id="store-directory">
+<!-- STORE DIRECTORY -->
+<section id="directoryPage" class="page">
+  <button class="back" onclick="showHome()">← Kembali ke Overview</button>
+  <div class="section-heading">
     <div class="section-title">Store Directory</div>
     <div class="section-note">09 OUTLETS</div>
   </div>
 
-  <input
-    type="text"
-    class="search"
-    id="searchStore"
-    placeholder="🔍  Cari nama outlet..."
-    oninput="filterStores()"
-  >
+  <input class="search" id="searchStore"
+    placeholder="🔍  Cari nama outlet..." oninput="filterStores()">
 
-  <div class="store-list" id="storeList">
+  <div class="store-list" id="storeList"></div>
+  <div class="empty" id="empty">Outlet tidak ditemukan.</div>
+</section>
 
-    <div class="store">
-      <div class="store-info">
-        <b>Manggarai Selatan</b>
-        <small>Jakarta Selatan</small>
-      </div>
-      <span class="status">Monitoring</span>
-    </div>
+<!-- STORE DETAIL -->
+<section id="detailPage" class="page">
+  <button class="back" onclick="showDirectory()">← Kembali ke Store Directory</button>
 
-    <div class="store">
-      <div class="store-info">
-        <b>Kampung Tengah</b>
-        <small>Jakarta Timur</small>
-      </div>
-      <span class="status">Monitoring</span>
-    </div>
-
-    <div class="store">
-      <div class="store-info">
-        <b>Rawamangun</b>
-        <small>Jakarta Timur</small>
-      </div>
-      <span class="status">Monitoring</span>
-    </div>
-
-    <div class="store">
-      <div class="store-info">
-        <b>Tugu Selatan</b>
-        <small>Jakarta Utara</small>
-      </div>
-      <span class="status">Monitoring</span>
-    </div>
-
-    <div class="store">
-      <div class="store-info">
-        <b>Adiarsa Timur</b>
-        <small>Karawang</small>
-      </div>
-      <span class="status">Monitoring</span>
-    </div>
-
-    <div class="store">
-      <div class="store-info">
-        <b>Cibalongsari</b>
-        <small>Karawang</small>
-      </div>
-      <span class="status">Monitoring</span>
-    </div>
-
-    <div class="store">
-      <div class="store-info">
-        <b>Cikampek Barat</b>
-        <small>Karawang</small>
-      </div>
-      <span class="status">Monitoring</span>
-    </div>
-
-    <div class="store">
-      <div class="store-info">
-        <b>Cakung Barat</b>
-        <small>Jakarta Timur</small>
-      </div>
-      <span class="status">Monitoring</span>
-    </div>
-
-    <div class="store">
-      <div class="store-info">
-        <b>Nagri Kaler</b>
-        <small>Purwakarta</small>
-      </div>
-      <span class="status">Monitoring</span>
-    </div>
-
+  <div class="store-hero">
+    <div class="logo">STORE MONITORING</div>
+    <h2 id="detailName">Nama Outlet</h2>
+    <p id="detailArea">Wilayah Outlet</p>
   </div>
 
-  <div class="empty" id="empty">
-    Outlet tidak ditemukan.
+  <div class="section-heading">
+    <div class="section-title">Daily Checklist</div>
+    <div class="section-note" id="todayLabel">TODAY</div>
   </div>
+
+  <div class="progress-card">
+    <div class="progress-top">
+      <span>Report Completion</span>
+      <strong id="progressText">0 / 5 (0%)</strong>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="checklist" id="checklist"></div>
+
+  <button class="submit" onclick="submitReport()">
+    REVIEW LAPORAN
+  </button>
+
+  <div class="notice">
+    Pastikan seluruh laporan sudah diisi sebelum direview.
+    Pengiriman ke database Google Sheets akan diaktifkan pada tahap integrasi berikutnya.
+  </div>
+</section>
 
 </main>
 
@@ -539,84 +361,153 @@ footer strong {
   Built for Operational Excellence
 </footer>
 
-<div class="toast" id="toast"></div>
-
 <script>
+const stores = [
+  ["Manggarai Selatan","Jakarta Selatan"],
+  ["Kampung Tengah","Jakarta Timur"],
+  ["Rawamangun","Jakarta Timur"],
+  ["Tugu Selatan","Jakarta Utara"],
+  ["Adiarsa Timur","Karawang"],
+  ["Cibalongsari","Karawang"],
+  ["Cikampek Barat","Karawang"],
+  ["Cakung Barat","Jakarta Timur"],
+  ["Nagri Kaler","Purwakarta"]
+];
 
-// AUTOMATIC CLOCK
+const reports = [
+  ["Foto GC","📸","Upload foto GC outlet."],
+  ["Bahan Baku","🍎","Masukkan keterangan laporan bahan baku."],
+  ["Waste","🗑️","Masukkan keterangan laporan waste."],
+  ["Simple Transfer","🔄","Masukkan keterangan simple transfer."],
+  ["Balancing","💳","Masukkan keterangan balancing."]
+];
 
-function updateClock() {
+let currentStore = "";
+let completed = new Set();
+
+function updateClock(){
   const now = new Date();
-
   document.getElementById("clock").textContent =
-    now.toLocaleTimeString("id-ID", {
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false
+    now.toLocaleTimeString("id-ID",{
+      hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false
     });
-
   document.getElementById("date").textContent =
-    now.toLocaleDateString("id-ID", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric"
+    now.toLocaleDateString("id-ID",{
+      weekday:"long",day:"numeric",month:"long",year:"numeric"
     });
 }
-
 updateClock();
-setInterval(updateClock, 1000);
+setInterval(updateClock,1000);
 
-
-// STORE SEARCH
-
-function filterStores() {
-  const query = document
-    .getElementById("searchStore")
-    .value.toLowerCase();
-
-  const stores = document.querySelectorAll(".store");
-  let visible = 0;
-
-  stores.forEach(store => {
-    const match = store.textContent
-      .toLowerCase()
-      .includes(query);
-
-    store.style.display = match ? "flex" : "none";
-
-    if (match) visible++;
-  });
-
-  document.getElementById("empty").style.display =
-    visible === 0 ? "block" : "none";
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0,0);
 }
-
-
-// MODULE NOTIFICATION
-
-document.querySelectorAll(".module").forEach(item => {
-  item.addEventListener("click", function(event) {
-    event.preventDefault();
-
-    const name = this.querySelector("b").textContent;
-
-    showToast(name + " sedang dalam tahap pengembangan.");
+function showHome(){showPage("homePage")}
+function showDirectory(){
+  showPage("directoryPage");
+  document.getElementById("searchStore").value="";
+  renderStores();
+}
+function renderStores(){
+  const list=document.getElementById("storeList");
+  list.innerHTML="";
+  stores.forEach(store=>{
+    const el=document.createElement("div");
+    el.className="store";
+    el.innerHTML=`
+      <div class="store-info">
+        <b>${store[0]}</b>
+        <small>${store[1]}</small>
+      </div>
+      <span class="status">Monitoring</span>`;
+    el.onclick=()=>openStore(store[0],store[1]);
+    list.appendChild(el);
+  });
+  filterStores();
+}
+function filterStores(){
+  const q=document.getElementById("searchStore").value.toLowerCase();
+  let visible=0;
+  document.querySelectorAll(".store").forEach(el=>{
+    const match=el.textContent.toLowerCase().includes(q);
+    el.style.display=match?"flex":"none";
+    if(match)visible++;
+  });
+  document.getElementById("empty").style.display=visible===0?"block":"none";
+}
+function openStore(name,area){
+  currentStore=name;
+  completed=new Set();
+  document.getElementById("detailName").textContent=name;
+  document.getElementById("detailArea").textContent=area;
+  document.getElementById("todayLabel").textContent=
+    new Date().toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"}).toUpperCase();
+  renderChecklist();
+  showPage("detailPage");
+}
+function renderChecklist(){
+  const list=document.getElementById("checklist");
+  list.innerHTML="";
+  reports.forEach((report,index)=>{
+    const done=completed.has(index);
+    const card=document.createElement("div");
+    card.className="check-card";
+    card.innerHTML=`
+      <div class="check-head">
+        <div class="check-title">${report[1]} ${report[0]}</div>
+        <span class="check-status ${done?"done":""}">
+          ${done?"SELESAI":"BELUM"}
+        </span>
+      </div>
+      ${index===0
+        ? `<input type="file" accept="image/*" id="report${index}">`
+        : `<textarea id="report${index}" placeholder="${report[2]}"></textarea>`}
+      <button class="done-button ${done?"done":""}" onclick="toggleReport(${index})">
+        ${done?"Batalkan selesai":"Tandai selesai"}
+      </button>`;
+    list.appendChild(card);
+  });
+  updateProgress();
+}
+function toggleReport(index){
+  const field=document.getElementById("report"+index);
+  if(completed.has(index)){
+    completed.delete(index);
+  }else{
+    if(index===0 && (!field.files || !field.files.length)){
+      alert("Silakan pilih foto GC terlebih dahulu.");
+      return;
+    }
+    if(index!==0 && !field.value.trim()){
+      alert("Silakan isi keterangan laporan terlebih dahulu.");
+      return;
+    }
+    completed.add(index);
+  }
+  renderChecklist();
+}
+function updateProgress(){
+  const count=completed.size;
+  const percent=count/5*100;
+  document.getElementById("progressText").textContent=
+    `${count} / 5 (${percent}%)`;
+  document.getElementById("progressFill").style.width=percent+"%";
+}
+function submitReport(){
+  if(completed.size<5){
+    alert("Checklist belum lengkap. Selesaikan seluruh 5 laporan terlebih dahulu.");
+    return;
+  }
+  alert("Review selesai untuk "+currentStore+".\n\nTampilan sudah siap, tetapi laporan belum dikirim ke Google Sheets karena integrasi database belum diaktifkan.");
+}
+document.querySelectorAll(".module").forEach(item=>{
+  item.addEventListener("click",()=>{
+    alert(item.querySelector("b").textContent+" sedang dalam tahap pengembangan.");
   });
 });
-
-function showToast(message) {
-  const toast = document.getElementById("toast");
-
-  toast.textContent = message;
-  toast.classList.add("show");
-
-  setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2500);
-}
-
+renderStores();
 </script>
 
 </body>
