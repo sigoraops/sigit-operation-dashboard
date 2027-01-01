@@ -5,17 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SIGORA | Operation Dashboard</title>
 <style>
-:root{--bg:#101010;--panel:#1d1d1d;--panel2:#242424;--line:#303030;--gold:#d6b45b;--muted:#9a9a9a;--text:#f1f1f1;--green:#39b879;--red:#ef6262;--yellow:#d6a83d}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-header{padding:17px 17px 15px;background:#11110f;border-bottom:1px solid #292824;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-.header-main{min-width:0}.logo{font-size:9px;color:var(--gold);letter-spacing:2.2px;font-weight:bold}h1{font-size:20px;margin:10px 0 4px;font-weight:700}.subtitle{font-size:10px;color:#a3a3a3}.header-time{text-align:right;white-space:nowrap;color:var(--gold);font-size:12px;font-weight:bold}.header-time small{display:block;color:#a3a3a3;font-size:8px;font-weight:normal;margin-top:4px}
-main{padding:13px 17px;max-width:980px;margin:auto}.section-title{font-size:12px;font-weight:bold;margin:20px 0 10px;color:#f0d98f}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat,.panel,.menu-item,.store{background:var(--panel);border:1px solid #30302e;border-radius:11px}.stat{padding:12px;border-left:2px solid var(--gold)}.stat strong{font-size:18px;display:block;margin-bottom:6px;overflow-wrap:anywhere;color:#f1d78a}.stat span{font-size:9px;color:#a0a0a0}.menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}.menu-item{padding:12px 10px;min-height:88px;cursor:pointer}.menu-item .emoji{font-size:18px}.menu-item b{display:block;font-size:11px;margin-top:8px}.menu-item small,.store small{color:#999;font-size:9px;line-height:1.45}.store{display:flex;justify-content:space-between;align-items:center;padding:11px;margin-bottom:7px;cursor:pointer}.store b{font-size:10px}.store:active,.menu-item:active{border-color:var(--gold)}.status{font-size:9px;color:var(--gold)}
-button,select{background:#222;color:var(--text);border:1px solid #393939;border-radius:8px;padding:9px 11px;font-size:11px}button{cursor:pointer}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.back{color:var(--gold);background:transparent;border:0;padding:5px 0}.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.filters label{font-size:9px;color:#999;display:block;margin-bottom:5px}.filters select{width:100%}.panel{padding:12px;margin:10px 0}.panel h3{font-size:12px;margin:0 0 10px;color:#f0d98f}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px;font-size:10px}th,td{padding:9px 7px;border-bottom:1px solid #343434;text-align:right;white-space:nowrap}th{color:#e9d27f;font-size:9px;background:#242424}td:first-child,th:first-child{text-align:left}.good{color:var(--green)}.bad{color:var(--red)}.neutral{color:var(--yellow)}.chart-row{display:grid;grid-template-columns:115px 1fr 75px;gap:8px;align-items:center;margin:11px 0;font-size:9px}.bar-bg{height:8px;background:#343434;border-radius:10px;overflow:hidden}.bar{height:100%;background:var(--gold);border-radius:10px}.muted{color:var(--muted)}.small-note{font-size:9px;color:#999;line-height:1.5}.store-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini{background:#242424;padding:11px;border-radius:9px}.mini span{display:block;color:#999;font-size:9px;margin-bottom:6px}.mini b{font-size:14px}.hidden{display:none}footer{text-align:center;padding:22px 12px;color:#8b8060;font-size:9px;letter-spacing:.4px}
-@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}.filters{grid-template-columns:180px 180px}.menu{grid-template-columns:repeat(3,1fr)}}
+:root{--bg:#101319;--panel:#1b222d;--panel2:#202938;--line:#303a49;--gold:#d6b45b;--muted:#9ba5b5;--text:#f4f5f7;--green:#39b879;--red:#ef6262;--yellow:#d6a83d}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}header{padding:22px 18px 18px;background:#191e27;border-bottom:1px solid var(--line)}.logo{font-size:11px;color:var(--gold);letter-spacing:2px;font-weight:bold}h1{font-size:25px;margin:10px 0 5px}.subtitle{font-size:12px;color:var(--muted)}main{padding:16px;max-width:980px;margin:auto}.section-title{font-size:15px;font-weight:bold;margin:23px 0 12px;color:#f0d98f}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat,.panel,.menu-item,.store{background:var(--panel);border:1px solid var(--line);border-radius:13px}.stat{padding:15px}.stat strong{font-size:21px;display:block;margin-bottom:7px;overflow-wrap:anywhere}.stat span{font-size:11px;color:var(--muted)}.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}.menu-item{padding:15px 12px;min-height:98px;cursor:pointer}.menu-item .emoji{font-size:22px}.menu-item b{display:block;font-size:13px;margin-top:10px}.menu-item small,.store small{color:var(--muted);font-size:11px}.store{display:flex;justify-content:space-between;align-items:center;padding:14px;margin-bottom:8px;cursor:pointer}.store:active,.menu-item:active{border-color:var(--gold)}.status{font-size:10px;color:var(--gold)}button,select{background:#222b38;color:var(--text);border:1px solid #3b4656;border-radius:9px;padding:10px 12px;font-size:12px}button{cursor:pointer}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.back{color:var(--gold);background:transparent;border:0;padding:5px 0}.filters{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}.filters label{font-size:10px;color:var(--muted);display:block;margin-bottom:5px}.filters select{width:100%}.panel{padding:14px;margin:12px 0}.panel h3{font-size:13px;margin:0 0 12px;color:#f0d98f}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px;font-size:11px}th,td{padding:10px 8px;border-bottom:1px solid #303a49;text-align:right;white-space:nowrap}th{color:#e9d27f;font-size:10px;background:#222936}td:first-child,th:first-child{text-align:left}.good{color:var(--green)}.bad{color:var(--red)}.neutral{color:var(--yellow)}.chart-row{display:grid;grid-template-columns:115px 1fr 75px;gap:8px;align-items:center;margin:12px 0;font-size:10px}.bar-bg{height:9px;background:#303a49;border-radius:10px;overflow:hidden}.bar{height:100%;background:var(--gold);border-radius:10px}.muted{color:var(--muted)}.small-note{font-size:10px;color:var(--muted);line-height:1.5}.store-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.ranking-grid{display:grid;grid-template-columns:1fr;gap:2px}.mini{background:#222936;padding:12px;border-radius:10px}.mini span{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}.mini b{font-size:16px}.hidden{display:none}footer{text-align:center;padding:25px 12px;color:#8791a0;font-size:10px}@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}.filters{grid-template-columns:180px 180px}.menu{grid-template-columns:repeat(3,1fr)}.ranking-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header><div class="header-main"><div class="logo">SIGORA • OPERATIONS</div><h1>Operation Center</h1><div class="subtitle">Personal Operational Monitoring</div></div><div class="header-time"><span id="clock">22.41.56</span><small id="today">Kamis, 31 Desember 2026</small></div></header>
+<header><div class="logo">SIGORA • OPERATIONS</div><h1>Operation Dashboard</h1><div class="subtitle">Personal Operational Monitoring — 9 Stores</div></header>
 <main>
 <section id="home">
 <div class="section-title">Overview</div><div class="stats"><div class="stat"><strong>09</strong><span>Total Outlet</span></div><div class="stat"><strong>06</strong><span>Monitoring Modules</span></div><div class="stat"><strong>—</strong><span>Balancing</span></div><div class="stat"><strong>—</strong><span>Stock Alert</span></div></div>
@@ -28,10 +23,18 @@ button,select{background:#222;color:var(--text);border:1px solid #393939;border-
 <div class="topline"><button class="back" onclick="showHome()">← Kembali ke Overview</button><span class="status">STORE MONITORING</span></div>
 <div class="section-title">Operational Performance</div>
 <div class="filters"><div><label>PERIODE DI SHEETS</label><select id="period" disabled><option>Memuat...</option></select></div><div><label>TANGGAL ACUAN</label><input id="refdate" disabled style="width:100%;background:#222b38;color:white;border:1px solid #3b4656;border-radius:9px;padding:10px;font-size:12px"></div></div>
-<div class="stats"><div class="stat"><strong id="kSales">—</strong><span>Total Sales</span></div><div class="stat"><strong id="kComplaint">—</strong><span>Total Complaint</span></div><div class="stat"><strong id="kDelivery">—</strong><span>Total Delivery Cost</span></div><div class="stat"><strong id="updated">—</strong><span>Status Data</span></div></div>
+<div class="stats"><div class="stat"><strong id="kSales">—</strong><span>Total Sales</span></div><div class="stat"><strong id="kComplaint">—</strong><span>Total Complaint</span></div><div class="stat"><strong id="kDelivery">—</strong><span>Total Delivery Cost</span></div><div class="stat"><strong id="kCancel">—</strong><span>Total Cancel</span></div></div>
 <div class="panel"><h3>Sales Monitoring</h3><div class="table-wrap"><table id="salesTable"></table></div><div id="salesChart"></div></div>
 <div class="panel"><h3>Complaint Monitoring</h3><div class="table-wrap"><table id="complaintTable"></table></div><div id="complaintChart"></div></div>
 <div class="panel"><h3>Delivery Cost Monitoring</h3><div class="table-wrap"><table id="deliveryTable"></table></div><div id="deliveryChart"></div></div>
+<div class="panel"><h3>Cancel Order Monitoring</h3><div class="table-wrap"><table id="cancelTable"></table></div><p class="small-note">Persentase menunjukkan porsi Cancel by Resto saja, bukan akumulasi Cancel by Resto dan Cancel Non-Resto.</p></div>
+<div class="section-title">Store Performance Ranking</div>
+<div class="ranking-grid">
+<div class="panel"><h3>🏆 Sales Tertinggi</h3><div class="table-wrap"><table id="rankSales"></table></div></div>
+<div class="panel"><h3>⚠️ Complaint Tertinggi</h3><div class="table-wrap"><table id="rankComplaint"></table></div></div>
+<div class="panel"><h3>🚚 Delivery Cost Terendah</h3><div class="table-wrap"><table id="rankDelivery"></table></div></div>
+<div class="panel"><h3>❗ Cancel by Resto Tertinggi</h3><div class="table-wrap"><table id="rankCancel"></table></div></div>
+</div>
 <p class="small-note" id="dataNote">Data dibaca dari Google Sheets. Perubahan filter periode dilakukan di tab Dashboard Monitoring Google Sheets; website menampilkan pilihan dan hasil periode yang sedang aktif di sana.</p>
 <button onclick="loadData()">↻ Perbarui Data</button>
 </section>
@@ -39,24 +42,83 @@ button,select{background:#222;color:var(--text);border:1px solid #393939;border-
 </main><footer>SIGORA OPERATIONS PLATFORM<br>Personal Operational Monitoring</footer>
 <script>
 const CSV_URL='https://docs.google.com/spreadsheets/d/1SGBVDWXQPlkXelU4CKX-ax3fBGFYrdbvo8vxoKW-hQg/export?format=csv&gid=895752858';
-function updateClock(){const n=new Date();document.getElementById('clock').textContent=n.toLocaleTimeString('id-ID',{hour12:false}).replace(/:/g,'.');document.getElementById('today').textContent=n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}updateClock();setInterval(updateClock,1000);
 const stores=[['Manggarai Selatan','Jakarta Selatan'],['Kampung Tengah','Jakarta Timur'],['Rawamangun','Jakarta Timur'],['Tugu Selatan','Jakarta Utara'],['Adiarsa Timur','Karawang'],['Cibalongsari','Karawang'],['Cikampek Barat','Karawang'],['Cakung Barat','Jakarta Timur'],['Nagri Kaler','Purwakarta']];
 let dashboard=null;
 const money=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
 function showHome(){document.getElementById('home').classList.remove('hidden');document.getElementById('monitoring').classList.add('hidden');document.getElementById('detail').classList.add('hidden')}
 function showMonitoring(){document.getElementById('home').classList.add('hidden');document.getElementById('monitoring').classList.remove('hidden');document.getElementById('detail').classList.add('hidden');if(!dashboard)loadData()}
-function showDetail(name){document.getElementById('home').classList.add('hidden');document.getElementById('monitoring').classList.add('hidden');document.getElementById('detail').classList.remove('hidden');document.getElementById('detailTitle').textContent=name;const s=dashboard?.sales.find(x=>x.name===name),c=dashboard?.complaints.find(x=>x.name===name),d=dashboard?.delivery.find(x=>x.name===name);document.getElementById('detailCards').innerHTML=[['Sales Aktual',money(s?.actual)],['Sales Pembanding',money(s?.compare)],['Selisih Sales',money(s?.diff)],['Growth Sales',s?.growth||'—'],['Complaint Aktual',s?.name?String(c?.actual??0):'—'],['Complaint Pembanding',String(c?.compare??0)],['Selisih Complaint',String(c?.diff??0)],['Growth Complaint',c?.growth||'—'],['Biaya Aktual',money(d?.actual)],['Biaya Pembanding',money(d?.compare)],['Selisih Biaya',money(d?.diff)],['Persentase Biaya',d?.growth||'—']].map(a=>`<div class="mini"><span>${a[0]}</span><b>${a[1]}</b></div>`).join('')}
+function showDetail(name){
+ document.getElementById('home').classList.add('hidden');
+ document.getElementById('monitoring').classList.add('hidden');
+ document.getElementById('detail').classList.remove('hidden');
+ document.getElementById('detailTitle').textContent=name;
+ const s=dashboard?.sales.find(x=>x.name===name),c=dashboard?.complaints.find(x=>x.name===name),d=dashboard?.delivery.find(x=>x.name===name),x=dashboard?.cancel.find(x=>x.name===name);
+ document.getElementById('detailCards').innerHTML=[
+ ['Sales Aktual',money(s?.actual)],['Sales Pembanding',money(s?.compare)],['Selisih Sales',money(s?.diff)],['Growth Sales',s?.growth||'—'],
+ ['Complaint Aktual',String(c?.actual??0)],['Complaint Pembanding',String(c?.compare??0)],['Selisih Complaint',String(c?.diff??0)],['Growth Complaint',c?.growth||'—'],
+ ['Biaya Aktual',money(d?.actual)],['Biaya Pembanding',money(d?.compare)],['Selisih Biaya',money(d?.diff)],['Persentase Biaya',d?.growth||'—'],
+ ['Cancel by Resto',String(x?.resto??0)],['Cancel Non-Resto',String(x?.nonResto??0)],['Total Cancel',String(x?.total??0)],['Persentase Resto',x?.percentage||'—']
+ ].map(a=>`<div class="mini"><span>${a[0]}</span><b>${a[1]}</b></div>`).join('');
+}
 function parseCSV(text){const rows=[];let row=[],cell='',q=false;for(let i=0;i<text.length;i++){const ch=text[i];if(ch==='"'){if(q&&text[i+1]==='"'){cell+='"';i++}else q=!q}else if(ch===','&&!q){row.push(cell);cell=''}else if((ch==='\n'||ch==='\r')&&!q){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(v=>v.trim()!==''))rows.push(row);row=[];cell=''}else cell+=ch}if(cell.length||row.length){row.push(cell);rows.push(row)}return rows}
 function val(x){return Number(String(x??'0').replace(/[^0-9-]/g,''))||0}
 function pct(x){return String(x??'0%').replace(/\s/g,'')}
 function section(rows,title){let i=rows.findIndex(r=>(r[0]||'').trim()===title);if(i<0)return[];let out=[];for(let j=i+2;j<rows.length&&out.length<9;j++){if(!(rows[j][0]||'').trim())continue;out.push(rows[j])}return out}
 function makeItems(rows,kind){return rows.map(r=>({name:(r[0]||'').trim(),actual:val(r[1]),compare:val(r[2]),diff:val(r[3]),growth:pct(r[4])})).filter(x=>x.name)}
+function makeCancel(rows){return rows.map(r=>({name:(r[0]||'').trim(),resto:val(r[1]),nonResto:val(r[2]),total:val(r[3]),percentage:pct(r[4])})).filter(x=>x.name)}
+function rankingRows(rows,offset){
+ const header=rows.findIndex(r=>(r[offset]||'').trim().toUpperCase()==='RANK'&&(r[offset+1]||'').trim().toUpperCase()==='STORE');
+ if(header<0)return [];
+ return rows.slice(header+1,header+10).map(r=>({rank:(r[offset]||'').trim(),name:(r[offset+1]||'').trim(),value:val(r[offset+2])})).filter(x=>x.name);
+}
+function renderCancel(items){
+ document.getElementById('cancelTable').innerHTML=`<thead><tr><th>Store</th><th>Cancel by Resto</th><th>Cancel Non-Resto</th><th>Total Cancel</th><th>Persentase</th></tr></thead><tbody>${items.map(x=>`<tr onclick="showDetail('${x.name.replace(/'/g,"\\'")}')"><td>${x.name}</td><td>${x.resto}</td><td>${x.nonResto}</td><td>${x.total}</td><td>${x.percentage}</td></tr>`).join('')}</tbody>`;
+}
+function renderRanking(id,items,kind){
+ const fmt=kind==='money'?money:n=>Number(n||0).toLocaleString('id-ID');
+ document.getElementById(id).innerHTML=`<thead><tr><th>Rank</th><th>Store</th><th>Nilai</th></tr></thead><tbody>${items.map(x=>`<tr onclick="showDetail('${x.name.replace(/'/g,"\\'")}')"><td>${x.rank}</td><td>${x.name}</td><td>${fmt(x.value)}</td></tr>`).join('')}</tbody>`;
+}
 function tone(diff,kind){if(diff===0)return'neutral';return ((kind==='complaint'||kind==='delivery')?diff<0:diff>0)?'good':'bad'}
 function renderTable(id,items,kind,labels){document.getElementById(id).innerHTML=`<thead><tr>${labels.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${items.map(x=>`<tr onclick="showDetail('${x.name.replace(/'/g,"\\'")}')"><td>${x.name}</td><td>${kind==='complaint'?x.actual.toLocaleString('id-ID'):money(x.actual)}</td><td>${kind==='complaint'?x.compare.toLocaleString('id-ID'):money(x.compare)}</td><td class="${tone(x.diff,kind)}">${kind==='complaint'?x.diff.toLocaleString('id-ID'):money(x.diff)}</td><td class="${tone(x.diff,kind)}">${x.growth}</td></tr>`).join('')}</tbody>`}
 function renderChart(id,items,kind){const max=Math.max(1,...items.map(x=>x.actual));document.getElementById(id).innerHTML='<div class="small-note" style="margin-top:14px">Grafik nilai aktual per store</div>'+items.map(x=>`<div class="chart-row"><span>${x.name}</span><div class="bar-bg"><div class="bar" style="width:${Math.max(0,x.actual/max*100)}%"></div></div><b>${kind==='complaint'?x.actual.toLocaleString('id-ID'):money(x.actual)}</b></div>`).join('')}
-async function loadData(){const u=CSV_URL+'&cache='+Date.now();document.getElementById('updated').textContent='Memuat…';try{const res=await fetch(u);if(!res.ok)throw new Error('HTTP '+res.status);const raw=await res.text();if(!raw||raw.includes('<html'))throw new Error('Data CSV tidak terbaca');const rows=parseCSV(raw);const sales=makeItems(section(rows,'SALES MONITORING'),'sales');const complaints=makeItems(section(rows,'COMPLAINT MONITORING'),'complaint');const delivery=makeItems(section(rows,'DELIVERY COST MONITORING'),'delivery');if(!sales.length||!complaints.length||!delivery.length)throw new Error('Susunan data CSV belum sesuai');const periodLabelIndex=rows.findIndex(r=>(r[0]||'').trim().toUpperCase()==='PERIODE MONITORING');
-const periodRow=periodLabelIndex>=0?(rows[periodLabelIndex+1]||[]):[];
-const period=periodRow[0]||'—',date=periodRow[1]||'—';dashboard={sales,complaints,delivery};document.getElementById('period').innerHTML=`<option>${period}</option>`;document.getElementById('refdate').value=date;document.getElementById('kSales').textContent=money(sales.reduce((a,x)=>a+x.actual,0));document.getElementById('kComplaint').textContent=complaints.reduce((a,x)=>a+x.actual,0).toLocaleString('id-ID');document.getElementById('kDelivery').textContent=money(delivery.reduce((a,x)=>a+x.actual,0));document.getElementById('updated').textContent='Terhubung';renderTable('salesTable',sales,'sales',['Store','Sales Aktual','Sales Pembanding','Selisih','Growth']);renderTable('complaintTable',complaints,'complaint',['Store','Complaint Aktual','Complaint Pembanding','Selisih','Growth']);renderTable('deliveryTable',delivery,'delivery',['Store','Biaya Aktual','Biaya Pembanding','Selisih','Persentase']);renderChart('salesChart',sales,'sales');renderChart('complaintChart',complaints,'complaint');renderChart('deliveryChart',delivery,'delivery');document.getElementById('dataNote').textContent='Data berhasil dibaca dari Google Sheets. Periode dan tanggal mengikuti pilihan aktif di tab Dashboard Monitoring.'}catch(e){document.getElementById('updated').textContent='Belum terhubung';document.getElementById('dataNote').textContent='Data belum berhasil dimuat: '+e.message+'. Jika muncul kendala akses, kita sesuaikan metode pembacaan CSV.'}}
+async function loadData(){
+ const u=CSV_URL+'&cache='+Date.now();
+ const status=document.getElementById('dataNote');
+ status.textContent='Sedang memuat data dari Google Sheets…';
+ try{
+  const res=await fetch(u);if(!res.ok)throw new Error('HTTP '+res.status);
+  const raw=await res.text();if(!raw||raw.includes('<html'))throw new Error('Data CSV tidak terbaca');
+  const rows=parseCSV(raw);
+  const sales=makeItems(section(rows,'SALES MONITORING'),'sales');
+  const complaints=makeItems(section(rows,'COMPLAINT MONITORING'),'complaint');
+  const delivery=makeItems(section(rows,'DELIVERY COST MONITORING'),'delivery');
+  const cancel=makeCancel(section(rows,'CANCEL ORDER MONITORING'));
+  if(!sales.length||!complaints.length||!delivery.length)throw new Error('Susunan data CSV belum sesuai');
+  const rankSales=rankingRows(rows,0),rankComplaint=rankingRows(rows,3),rankDelivery=rankingRows(rows,6),rankCancel=rankingRows(rows,9);
+  const periodLabelIndex=rows.findIndex(r=>(r[0]||'').trim().toUpperCase()==='PERIODE MONITORING');
+  const periodRow=periodLabelIndex>=0?(rows[periodLabelIndex+1]||[]):[];
+  const period=periodRow[0]||'—',date=periodRow[1]||'—';
+  dashboard={sales,complaints,delivery,cancel};
+  document.getElementById('period').innerHTML=`<option>${period}</option>`;
+  document.getElementById('refdate').value=date;
+  document.getElementById('kSales').textContent=money(sales.reduce((a,x)=>a+x.actual,0));
+  document.getElementById('kComplaint').textContent=complaints.reduce((a,x)=>a+x.actual,0).toLocaleString('id-ID');
+  document.getElementById('kDelivery').textContent=money(delivery.reduce((a,x)=>a+x.actual,0));
+  document.getElementById('kCancel').textContent=cancel.reduce((a,x)=>a+x.total,0).toLocaleString('id-ID');
+  renderTable('salesTable',sales,'sales',['Store','Sales Aktual','Sales Pembanding','Selisih','Growth']);
+  renderTable('complaintTable',complaints,'complaint',['Store','Complaint Aktual','Complaint Pembanding','Selisih','Growth']);
+  renderTable('deliveryTable',delivery,'delivery',['Store','Biaya Aktual','Biaya Pembanding','Selisih','Persentase']);
+  renderChart('salesChart',sales,'sales');renderChart('complaintChart',complaints,'complaint');renderChart('deliveryChart',delivery,'delivery');
+  renderCancel(cancel);
+  renderRanking('rankSales',rankSales,'money');
+  renderRanking('rankComplaint',rankComplaint,'number');
+  renderRanking('rankDelivery',rankDelivery,'money');
+  renderRanking('rankCancel',rankCancel,'number');
+  status.textContent='Data berhasil dibaca dari Google Sheets. Periode dan tanggal mengikuti pilihan aktif di tab Dashboard Monitoring.';
+ }catch(e){
+  status.textContent='Data belum berhasil dimuat: '+e.message+'. Periksa kembali akses CSV dan susunan tab Dashboard Monitoring.';
+ }
+}
 document.getElementById('directory').innerHTML=stores.map(s=>`<div class="store" onclick="showMonitoring();setTimeout(()=>showDetail('${s[0]}'),150)"><div><b>${s[0]}</b><br><small>${s[1]}</small></div><span class="status">Monitoring ↗</span></div>`).join('');
 </script>
 </body></html>
